@@ -1,0 +1,16 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Student,"See the events of all clubs in one place",Q2,F,
+N-02,Organiser,"Prevent duplicate student registrations for the same event",Q1,F,
+N-03,Organiser,"Check-in is scan, beep, next: about 1 to 2 seconds per student",Q5,NF,number asked in Q5
+N-04,Organiser,"Check-in keeps working when the hall Wi-Fi drops and syncs later",Q7,NF,
+N-05,Organiser,"Handle 150 to 200 students arriving within 15 minutes without slowing down",Q8,NF,number asked in Q8
+N-06,Organiser,"Run door check-in on organisers' Android and iOS phones as well as laptops",Q6,NF,
+N-07,Organiser,"Phone number of every student to call no-shows",Q9,F,conflicts with lab03 data inventory
+N-08,President,"Restrict attendee list visibility to club officers only",Q9,NF,
+N-09,President,"See remaining seat capacity and confirmed registration count before the event",Q4,F,
+N-10,President,"Know how many registered students really came",Q10,F,
+N-11,President,"Export an attendance CSV report after the event for the university department",Q10,F,
+N-12,Student,"Filter campus events by club, date, and topic",Q11,F,
+N-13,Organiser,"Notify registered students within 5 minutes of a room change or cancellation",Q12,NF,number asked in Q12
+N-14,Organiser,"Handle unregistered walk-in students at the door",Q3,F,clarification requested in Open questions
+N-15,President,"Replace manual Google Forms and printed check-in sheets with one integrated flow",Q1,F,
