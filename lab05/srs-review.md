@@ -1,4 +1,4 @@
-# SRS review checklist (copy into srs-review.md)
+# SRS review checklist
 | # | Check | Yes/No | Findings |
 |---|-------|--------|----------|
 | 1 | Every requirement has a unique id and a source | | |
