@@ -38,17 +38,17 @@ Functional requirements use "-" as the category. Decisions marked C1, C2, C3 com
 | FR-13 | The system shall publish an event of a trusted club immediately and add it to the administrator's review list, and shall hold an event of any other club, or one that needs a venue or budget, until an administrator approves it (C3). | UR-06, UR-07 | Event publication depends on club trust and approval requirements. |
 | FR-14 | The system shall let an administrator approve, reject or unpublish an event (C3). | UR-07 | Only administrators can manage event approval. |
 | FR-15 | The system shall let an organiser check in a registered student and record the check-in time. | UR-08 | Only registered students can be checked in. |
-| FR-16 | The system shall store check-ins made without a network connection on the device and send them to the server when the connection returns, rejecting a conflicting check-in with a stated reason. | UR-08 | 	Offline check-ins must sync without duplication. |
+| FR-16 | The system shall store check-ins made without a network connection on the device and send them to the server when the connection returns, rejecting a conflicting check-in with a stated reason. | UR-08 | Offline check-ins must sync without duplication. |
 | FR-17 | The system shall produce a monthly report per club with the number of events, registrations, check-ins and no-shows. | UR-10 | Reports are generated monthly for each club. |
-| NFR-01 | The event list shall load in under 2 s for 95 % of requests *(draft measure)*. | UR-01 | Performance efficiency |
-| NFR-02 | 4 of 5 first-time students register for an event in under 60 s without help *(draft measure)*. | UR-02 | Interaction capability |
-| NFR-03 | After a network outage of 5 minutes, every check-in made offline shall reach the server once the connection returns *(Lab-02: check the measure)*. | UR-08 | Reliability |
-| NFR-04 | Only the organiser of an event and administrators shall be able to see the personal data of the students registered for it. | UR-11 | Security |
-| NFR-05 | The application shall work in the current and previous major version of Chrome, Edge, Safari and Firefox on phones and laptops. | UR-12 | Compatibility |
-| NFR-06 | The phone number of a student shall be visible only to the organiser of the event the student registered for and to administrators (Lab-03 phone). | UR-11 | Security |
-| NFR-07 | The phone number of a student shall be deleted 30 days after the event (Lab-03 phone). | UR-11 | Security |
-| NFR-08 | TODO: one NFR for each Lab-02 quality attribute scenario S1 to S6, keeping its measure (Lab-02 S1 ... S6). | UR-?? | TODO |
-| NFR-09 | TODO: one privacy NFR for each remaining personal data field in the Lab-03 data inventory: who may see it and how long it is kept (Lab-03 <field>). | UR-11 | Security |
+| NFR-01 | The event list shall load in under 2 s for 95 % of requests *(draft measure)*. | UR-01 | Event lists must meet the response-time target. |
+| NFR-02 | 4 of 5 first-time students register for an event in under 60 s without help *(draft measure)*. | UR-02 | Students must register easily within the time limit. |
+| NFR-03 | After a network outage of 5 minutes, every check-in made offline shall reach the server once the connection returns *(Lab-02: check the measure)*. | UR-08 | Offline check-ins must sync after network recovery. |
+| NFR-04 | Only the organiser of an event and administrators shall be able to see the personal data of the students registered for it. | UR-11 | Student data is restricted to organisers and administrators.|
+| NFR-05 | The application shall work in the current and previous major version of Chrome, Edge, Safari and Firefox on phones and laptops. | UR-12 | The application must support the specified browsers. |
+| NFR-06 | The phone number of a student shall be visible only to the organiser of the event the student registered for and to administrators (Lab-03 phone). | UR-11 | Phone numbers are restricted to organisers and administrators. |
+| NFR-07 | The phone number of a student shall be deleted 30 days after the event (Lab-03 phone). | UR-11 | Phone numbers must be deleted after 30 days. |
+| NFR-08 | TODO: one NFR for each Lab-02 quality attribute scenario S1 to S6, keeping its measure (Lab-02 S1 ... S6). | UR-?? | Each quality scenario must have a measurable requirement |
+| NFR-09 | TODO: one privacy NFR for each remaining personal data field in the Lab-03 data inventory: who may see it and how long it is kept (Lab-03 <field>). | UR-11 | Each personal data field must have access and retention rules. |
 
 ## 3. Rejected or deferred needs
 | Need | Reason |
