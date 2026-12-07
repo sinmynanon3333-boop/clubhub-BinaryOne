@@ -44,6 +44,9 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 |Administrator|A user who maintains ITC Club Hub, creates Clubes, assigns organisers and manages the data files|
 |Organiser|A member who may create and manage event of a club|
 |Member|A student known to the system by student id|
+|Functional requirement(FR)| A statement describing a service or behaviour the system shall provide.|
+|Non-functioonal requirment(NFR)|A measurable requirement describing a quality attribute or constraint.|
+|Personal data|Information that identifies or can be linked to an individual, such as name, phone or email.|
 
 ## 2 References            (lab01 to lab04 files, ISO/IEC/IEEE 29148:2018)
 ## 3 Specific requirements
@@ -56,7 +59,46 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 ### 3.5 Reliability
 ### 3.6 Security and privacy   (from the lab03 data inventory)
 ### 3.7 Design constraints
+- **DC-01** The application shall be implemented useing C++20.
+- **DC-02** the project shall use CMake as its build-system generator.
+- **DC-03** Persistent applicaiton records shall be stored in CSV or JSON files.
+- **DC-04** The user interface shall be a command-line interface; a graphical or web interface is not part of this release.
+- **DC-05** The implementation shall use the field anmes and data relationships agreed in the Lab-03 data inventory, or document and obtain approval for any changes.
+- **DC-06** The application shall not require a paid external service or network connection for its core club, evnt, registratiion and attendance functions.
 ## 4 Verification             (method per requirement id)
 ## 5 Appendices
 ### 5.1 Assumptions and dependencies
+  **1.** ITC provides the rules for who may create clubs and event and who may act as an organiser.
+
+  **2.** Each student has a unique studentID.
+
+  **3.** Each event has a unique eventID and belongs to one club.
+
+  **4.** Event capacity is a positivve integer.
+  
+  **5.** Teh application uses the local computer's date and time for past-event validation. The accepted tiem zone and exact boundary rule must be comfirmed.
+
+  **6.** The first release is a single-instance local applicaiton; concurrent writes from multiple application instances are not supported unless added to scope.
+
+  **7.** The client will comfirm the exact registration cancellation, waiting-list ordering/promotion, event cancellation and attendance correction rules.
+
+  **8.** The client/institution will comfirm lawful purposes, role permission, retention periods and deletion procedures for each personal-data field.
+
+  **9.** The performance targets in Section 3.3-3.5 are proposed acceptance targets and must be checked on the team's agreed test computer.
+
+  **10.** The function requirement in Section 3.2 must be reconciled with the approved Lab-04 Task 2 requirement before baseline.
+
 ### 5.2 Glossary
+|Abbreviation/term|Meaning|
+|-----------------|-------|
+|CLI|Command-line interface|
+|C++20|The C++ language standard required for implementation|
+|CMake|Cross-plateform build-system generator|
+|CSV|Comma-seperated values file format|
+|JSON|JavaScript Object Notation format|
+|FR|Functional requirement|
+|NFR|Non-functional requirement|
+|SRS|Software Requirements Specification|
+|ITC|Institute of Technology of Cambodia|
+|Baseline|An approved, version-controlled set of requirements used as the reference for development and change control|
+|Verification|Confirmation by test, demonstration, inspection or analysis that a requirement has been met|
