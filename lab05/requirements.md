@@ -14,9 +14,9 @@ Version 0.1 · 2026-12-01 · Team BinaryOne
 | UR-07 | An administrator can review, approve and unpublish events. | N-11 | Functional |
 | UR-08 | An organiser can check students in at the event, even without a network connection. | N-14 | Functional |
 | UR-09 | An organiser can contact students who did not show up. | N-15 | Functional |
-| UR-10 | A club leader can see a monthly report of events and attendance. | N-?? | Functional |
-| UR-11 | The system protects the personal data of students. | N-?? | Non-Functional |
-| UR-12 | The system is easy and fast to use on a phone, also with a poor connection. | N-?? | Non-Functional |
+| UR-10 | A club leader can see a monthly report of events and attendance. | N-14 | Functional |
+| UR-11 | The system protects the personal data of students. | N-11 | Non-Functional |
+| UR-12 | The system is easy and fast to use on a phone, also with a poor connection. | N-16 | Non-Functional |
 
 ## 2. System requirements
 Functional requirements use "-" as the category. Decisions marked C1, C2, C3 come from `lab05/conflicts.md`.
