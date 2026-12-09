@@ -5,9 +5,9 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 |---------|------|--------|--------|
 | 0.1 | 2026-10-12 | CounterBlock | First draft from requirements.md |
 
-## 1 Introduction
+## 1 Introduction 
 ### 1.1 Purpose
- This Software Requirements Specification (SRS) defines the funsction and non-function requirements for ITC Club Hub, a command line application designed to assist with the management of student clubs and their events at the Institute of Technology of Cambodia (ITC). It forms a common point of reference for the project supervisor. The developers will use it to build the system, the testers will use it to design their acceptance and verification tests and the Product Owner and client will use it to comfirm the agreed scope and expected behaviour.
+ This Software Requirements Specification (SRS) defines the functional and non-functional requirements for ITC Club Hub, a command line application designed to assist with the management of student clubs and their events at the Institute of Technology of Cambodia (ITC). It forms a common point of reference for the project supervisor. The developers will use it to build the system, the testers will use it to design their acceptance and verification tests and the Product Owner and client will use it to confirm the agreed scope and expected behaviour.
 ### 1.2 Scope
 **In scope**
   - Maintain club records. including club name and basic description.
@@ -17,18 +17,18 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
   - Record and view check-in/attendance.
   - Search and list clubs, events and registrations.
   - Store project data in local CSV or JSON files.
-  - Proivde a text-based command-line interface(CLI).
+  - Provide a text-based command-line interface(CLI).
 
 **Out of scope**
-  - Native Android, iOS or we application.
+  - Native Android, iOS or web application.
   - Online payment, ticket sales or refunds.
   - Integration with ITC student information systems, Moodle, Telegram or external identity providers.
   - QR-code scanning, GPS tracking, biometric identification or automated access gates.
   - Sending email or push notification through external services.
   - Cloud hosting, multi-campus deployment and real-time synchronize between multiple computers.
-  - Predicting event attendance or recommneding clubs using AI.
+  - Predicting event attendance or recommending clubs using AI.
 ### 1.3 Product overview
-**Users:** Organisers (club officers), Members(students) and the Administrator (Producat Owner's team).
+**Users:** Organisers (club officers), Members(students) and the Administrator (Product Owner's team).
 
 **Main functions:** create and cancel events, register and un register members, manage the waiting list, check in participants, export attendance list.
 
@@ -36,16 +36,16 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 ### 1.4 Definitions
 |**Term**|**Meaning**|
 |--------|-----------|
-|Club|A student organisation with a anme, an id and at least one Organiser|
+|Club|A student organisation with a name, an id and at least one Organiser|
 |Event| A dated activity of one Club with a capacity|
 |Registration| A member's confirmed place in an Event|
 |Check-in|Recording that a registered Member arrived at the Event|
-|Waiting list|Ordered queue of Membrs waiting for a free place|
-|Administrator|A user who maintains ITC Club Hub, creates Clubes, assigns organisers and manages the data files|
+|Waiting list|Ordered queue of Members waiting for a free place|
+|Administrator|A user who maintains ITC Club Hub, creates Clubs, assigns organisers and manages the data files|
 |Organiser|A member who may create and manage event of a club|
 |Member|A student known to the system by student id|
 |Functional requirement(FR)| A statement describing a service or behaviour the system shall provide.|
-|Non-functioonal requirment(NFR)|A measurable requirement describing a quality attribute or constraint.|
+|Non-functional requirement(NFR)|A measurable requirement describing a quality attribute or constraint.|
 |Personal data|Information that identifies or can be linked to an individual, such as name, phone or email.|
 
 ## 2 References
@@ -63,7 +63,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 ### 3.1 External interfaces
 **User interface**
 
-The system shall provide a text-based CLI. Users shall select an operation through a displayed menu or dcoumented command syntax.Each operation shall display either a successful result or a clear validation/error message.
+The system shall provide a text-based CLI. Users shall select an operation through a displayed menu or documented command syntax. Each operation shall display either a successful result or a clear validation/error message.
 
 **Proposed command set**
 |**command**|**Purpose**|
@@ -107,7 +107,7 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Priority: Must
   - Source: UR-04,FR-05
   - Verification: Automated boundary test
-- **FR-06 Late Cancellation REjection** The system shall reject cancellation requests submitted after the cancellation deadline and display the deadline to the student.
+- **FR-06 Late Cancellation Rejection** The system shall reject cancellation requests submitted after the cancellation deadline and display the deadline to the student.
   - Priority: Must
   - Source: UR-04,FR-06
   - Verification: Automated boundary test
@@ -115,7 +115,7 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Priority: Must
   - Source: UR-04,FR-07
   - Verification: Test
-- **FR-08 Event Creation** The system shall allow an organiser to create an event with title, start date, start time, venue and capacity.
+- **FR-08 Event Creation** The system shall allow an organiser to create an event with title, start date, start time, venue, capacity, and whether venue approval or budget approval is required.
   - Priority: Must
   - Source: UR-06,FR-12
   - Verification: Test
@@ -125,16 +125,20 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Verification: Test
 - **FR-10 Event Check-In** The system shall allow an organiser to check in a registered student and record the check-in time.
   - Priority: Must
-  - Source: RU-08,FR-15
+  - Source: UR-08,FR-15
   - Verification: Demonstration
-- **FR-11 Offline Check-In** The system shall store check-ins performed while offline and synchronise them when connectivity returns.
+- **FR-11 Offline Check-In** The system shall store check-ins performed while offline, synchronise them when connectivity returns, and reject conflicting check-ins with a stated reason.
   - Priority: Must
   - Source: UR-08,FR-16
   - Verification: Test
-- **FR-12 Monthly Reports**The system shall generate a monthly club report showing events, registrations, check-ins and no-shows.
+- **FR-12 Monthly Reports** The system shall generate a monthly club report showing events, registrations, check-ins and no-shows.
   - Priority: Should
   - Source: UR-10,FR-17
   - Verification: Demonstration
+- **FR-13 Search Records** The system shall allow authorised users to search clubs, events and registrations by identifier or name.
+  - Priority: Should
+  - Source: In-scope requirements 
+  - Verification: Test
 ### 3.3 Usability
 - **NFR-U01** At least 90% of first-time users shall successfully register for an event within 60 seconds.
   - Load/condition: First-time users
@@ -146,6 +150,9 @@ The system shall provide a text-based CLI. Users shall select an operation throu
 - **NFR-U03** The system shall display a confirmation message after a successful registration.
   - Source: QAS-03
   - Verification: Test
+- **NFR-U04** The system shall provide descriptive error messages and command help text for all user interactions.
+  - Source: R5 Accessibility Checklist
+  - Verification: Inspection
 ### 3.4 Performance
 - **NFR-P01** At least 95% of online check-in requests shall complete within 2 seconds.
   - Load/condition: 200 arrivals during a 10-minute period.
@@ -160,17 +167,17 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Source: QAS-02
   - Verification: Test
 ### 3.5 Reliability
-- **NRF-R01** The system shall preserve all previously committed valid records when an input file is missing, unreadable or contains an invalid record.
+- **NFR-R01** The system shall preserve all previously committed valid records when an input file is missing, unreadable or contains an invalid record.
   - Load/condition: Startup and normal operation with one deliberately missing, unreadable or malformed data file.
-  - Source: Data integrity and reliability quality attributes.
+  - Source: Source: R7 Requirements (Classified)
   - Verification: Test.
 - **NFR-R02** The system shall write each completed create, update, cancel, registration or check-in operation to persistent storage before displaying a success message.
   - Load/condition: Normal operation with writable local storage.
-  - Source: Persistence and reliability requirements.
+  - Source: Source: R7 Requirements (Classified).
   - Verification: Test and inspection.
-- **NFR-R03** After an unsuccessful write operation, the system shall display an error and shall not display a success comfirmation for that operation.
+- **NFR-R03** After an unsuccessful write operation, the system shall display an error and shall not display a success confirmation for that operation.
   - Load/condition: Simulated read-only storage or controlled write failure.
-  - Source: Reliability and error-handling quality attributes.
+  - Source: Source: R7 Requirements (Classified).
   - Verification: Test.
 - **NFR-R04** The system shall achieve at least 99.5% availability per calendar month.
   - Load/condition: Normal operation
@@ -180,13 +187,13 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Load/condition: Simulated restart after failure
   - Source: QAS-01
   - Verification: Test
-### 3.6 Security and privacy
-The data inventory idenfities studentId, name, phone, email and attendance, with student.csv and registrations.csv. The access and retention rules below are proposed controls and must be confirmed by the client/lecturer before baseline.
+### 3.6 Security and privacy 
+The data inventory identifies studentId, name, phone, email and attendance, with student.csv and registrations.csv. The access and retention rules below are proposed controls and must be confirmed by the client/lecturer before baseline.
 - **NFR-S01 —— Data minimisation:** The system shall collect and store only studentId, name, phone and email when each field is required by an approved Club Hub function.
   - Visibility: Student may view their own profile; organisers may view only information for system administration.
   - Retention/deletion: delete or anonymise profile fields when the student account is no longer needed, subject to the institution's retention policy.
   - Verification: Inspection of data fields and test of displayed profile data.
-- **NFR-S02 — Registration and attendance access:** The system shall restrict attendence, registration status and event registration details to the student concerned, the organiser resposible for that event and authorised administrations.
+- **NFR-S02 — Registration and attendance access:** The system shall restrict attendance, registration status and event registration details to the student concerned, the organiser responsible for that event and authorised administrators.
   - Retention/deletion: retain attendance and registration records for 12 months after the event, then delete or anonymise them unless the institution requires a longer period.
   - Verification: Role-based access tests for student, unrelated organiser and administrator accounts.
 - **NFR-S03 — Contact information access:** The system shall restrict phone and email visibility to the record owner and authorised administrators, except when an organiser needs a specific contact field for an approved event-related purpose.
@@ -200,7 +207,7 @@ The data inventory idenfities studentId, name, phone, email and attendance, with
   - Load/condition: Student, organiser and administrator test accounts.
   - Source: Privacy and least-privilege principle from the Lab-03 data inventory.
   - Verification: Test.
-- **NFR-S06 — Data-file protection:** The system shall restrict read and write access to the student and registration data files to the operating-system account running the authorised applicaiton and designated project administrators.
+- **NFR-S06 — Data-file protection:** The system shall restrict read and write access to the student and registration data files to the operating-system account running the authorised application and designated project administrators.
   - Load/condition: Local deployment on the supported operating system.
   - Source: Lab-03 data inventory and local-file storage constraint.
   - Verification: Inspection of file permissions and access test.
@@ -215,24 +222,53 @@ The data inventory idenfities studentId, name, phone, email and attendance, with
   - Verification: Test
 ### 3.7 Design constraints
 - **DC-01** The application shall be implemented using C++20.
-- **DC-02** the project shall use CMake as its build-system generator.
-- **DC-03** Persistent applicaiton records shall be stored in CSV or JSON files.
+- **DC-02** The project shall use CMake as its build-system generator.
+- **DC-03** Persistent application records shall be stored in CSV or JSON files.
 - **DC-04** The user interface shall be a command-line interface; a graphical or web interface is not part of this release.
-- **DC-05** The implementation shall use the field anmes and data relationships agreed in the Lab-03 data inventory, or document and obtain approval for any changes.
-- **DC-06** The application shall not require a paid external service or network connection for its core club, evnt, registratiion and attendance functions.
+- **DC-05** The implementation shall use the field names and data relationships agreed in the Lab-03 data inventory, or document and obtain approval for any changes.
+- **DC-06** The application shall not require a paid external service or network connection for its core club, event, registration and attendance functions.
 ## 4 Verification
 |**Requirement ID**|**Method**|
 |------------------|----------|
-|FR-01 to FR-09|Test|
+|FR-01|Test|
+|FR-02|Test|
+|FR-03|Test|
+|FR-04|Test|
+|FR-05|Test|
+|FR-06|Test|
+|FR-07|Test|
+|FR-08|Test|
+|FR-09|Test|
 |FR-10|Demonstration|
 |FR-11|Test|
 |FR-12|Demonstration|
-|NFR-U01,NFR-U02|User Test|
+|FR-13|Test|
+|NFR-U01|User Test|
+|NFR-U02|User Test|
 |NFR-U03|Test|
-|NFR-P01 to NFR-P03|Performance Test|
-|NFR-R01 to NFR-R05|Test/Analysis|
-|NFR-S01 to NFR-S09|Test/Inspection|
-|DC-01 to DC-06|Inspection|
+|NFR-P01|Performance Test|
+|NFR-P02|Performance Test|
+|NFR-P03|Performance Test|
+|NFR-R01|Test|
+|NFR-R02|Test and inspection|
+|NFR-R03|Test|
+|NFR-R04|Analysis|
+|NFR-R05|Test|
+|NFR-S01|Test/Inspection|
+|NFR-S02|Test/Inspection|
+|NFR-S03|Test/Inspection|
+|NFR-S04|Test/Inspection|
+|NFR-S05|Test/Inspection|
+|NFR-S06|Test/Inspection|
+|NFR-S07|Test/Inspection|
+|NFR-S08|Test/Inspection|
+|NFR-S09|Test/Inspection|
+|DC-01|Inspection|
+|DC-02|Inspection|
+|DC-03|Inspection|
+|DC-04|Inspection|
+|DC-05|Inspection|
+|DC-06|Inspection|
 ## 5 Appendices
 ### 5.1 Assumptions and dependencies
   **1.** ITC provides the rules for who may create clubs and event and who may act as an organiser.
@@ -241,15 +277,15 @@ The data inventory idenfities studentId, name, phone, email and attendance, with
 
   **3.** Each event has a unique eventID and belongs to one club.
 
-  **4.** Event capacity is a positivve integer.
+  **4.** Event capacity is a positive integer.
   
-  **5.** Teh application uses the local computer's date and time for past-event validation. The accepted tiem zone and exact boundary rule must be comfirmed.
+  **5.** The application uses the local computer's date and time for past-event validation. The accepted time zone and exact boundary rule must be confirmed.
 
-  **6.** The first release is a single-instance local applicaiton; concurrent writes from multiple application instances are not supported unless added to scope.
+  **6.** The first release is a single-instance local application; concurrent writes from multiple application instances are not supported unless added to scope.
 
-  **7.** The client will comfirm the exact registration cancellation, waiting-list ordering/promotion, event cancellation and attendance correction rules.
+  **7.** The client will confirm the exact registration cancellation, waiting-list ordering/promotion, event cancellation and attendance correction rules.
 
-  **8.** The client/institution will comfirm lawful purposes, role permission, retention periods and deletion procedures for each personal-data field.
+  **8.** The client/institution will confirm lawful purposes, role permission, retention periods and deletion procedures for each personal-data field.
 
   **9.** The performance targets in Section 3.3-3.5 are proposed acceptance targets and must be checked on the team's agreed test computer.
 
@@ -260,8 +296,8 @@ The data inventory idenfities studentId, name, phone, email and attendance, with
 |-----------------|-------|
 |CLI|Command-line interface|
 |C++20|The C++ language standard required for implementation|
-|CMake|Cross-plateform build-system generator|
-|CSV|Comma-seperated values file format|
+|CMake|Cross-platform build-system generator|
+|CSV|Comma-separated values file format|
 |JSON|JavaScript Object Notation format|
 |FR|Functional requirement|
 |NFR|Non-functional requirement|
