@@ -1,13 +1,13 @@
 # SRS review checklist
-| # | Check | Yes/No | Findings |
+| # | **Location** | **Mistake type** | **What is wrong** |
 |---|-------|--------|----------|
-| 1 | Every requirement has a unique id and a source | | |
-| 2 | Unambiguous: no weak words (fast, easy, user-friendly, etc.) | | |
-| 3 | Singular: one "shall" per requirement | | |
-| 4 | Testable: a test or inspection can pass or fail | | |
-| 5 | Complete: errors and boundaries (full, past, 24 h) covered | | |
-| 6 | Consistent: no two requirements contradict | | |
-| 7 | Feasible: buildable in C++20 with a CLI in two sprints | | |
-| 8 | Every NFR has a measure and a load or condition | | |
-| 9 | Each personal data field has visibility and retention | | |
-| 10 | Scope lists what is out of scope | | |
+|1 | PR-02 | Grammer mistake |"second" should be plural |
+|2 | FR-12 | Verification conflict | "FR-12" in section 3.2 is "Demo", however in section 4 is "Test" |
+|3 | FR-13 | Verification conflict | "FR-13" in section 3.2 is "Inspection", however in section 4 is "Test"|
+|4 | FR-14 | Verification conflict | "FR-14" in section 3.2 is "Test", however in section 4 is "Demo"
+|5 | FR-15 | Missing defination | "FR-15" appears in section 4, but it is not defined in section 3.2 |
+|6 | FR-16 | Missing defination | "FR-16" appears in section 4, but it is not defined in section 3.2 | 
+|7 | PV-03 | Missing defination | "PV-03"appears in section 4, but it is not defined int section 3.7 |
+|8 | PV-04 | Missing defination | "PV-04" appears in section 4, but it is not defined in section 3.7 |
+|9 | Section 3 | skipping | Section 3.1 is skipped |
+|10| Section 5 | Skipping | The whole section 5 is skipped |
