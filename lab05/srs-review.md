@@ -1,4 +1,5 @@
-# SRS review checklist
+## SRS review checklist
+# Reviewing KoPrei srs.md
 | # | **Location** | **Mistake type** | **What is wrong** |
 |---|-------|--------|----------|
 |1 | PR-02 | Grammer mistake |"second" should be plural |
