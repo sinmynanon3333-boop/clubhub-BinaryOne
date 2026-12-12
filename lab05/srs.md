@@ -4,6 +4,7 @@ Structure adapted from ISO/IEC/IEEE 29148:2018
 | Version | Date | Author | Change |
 |---------|------|--------|--------|
 | 0.1 | 2026-10-12 | CounterBlock | First draft from requirements.md |
+| 1.0 | 2026-12-12 | CounterBlock | New udpate |
 
 ## 1 Introduction 
 ### 1.1 Purpose
@@ -95,7 +96,7 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Priority: Must
   - Source: UR-02,FR-02
   - Verification: Test
-- **FR-03 Capacity Enforcement** The system shall reject a registration request when the event capacity has been reached.
+- **FR-03 Capacity Enforcement** The system shall prevent the number of confirmed registration from exceding the event capacity.
   - Priority: Must
   - Source: UR-02,FR-03
   - Verification: Automated boundary test
@@ -103,7 +104,7 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Priority: Must
   - Source: UR-03,FR-04
   - Verification: Test
-- **FR-05 Registration Cancellation** The system shall allow a student to cancel a registration up to the configured cancellation deadline.
+- **FR-05 Registration Cancellation** The system shall allow a student to cancel a registration up to 24 hours before the event start time.
   - Priority: Must
   - Source: UR-04,FR-05
   - Verification: Automated boundary test
@@ -127,9 +128,9 @@ The system shall provide a text-based CLI. Users shall select an operation throu
   - Priority: Must
   - Source: UR-08,FR-15
   - Verification: Demonstration
-- **FR-11 Offline Check-In** The system shall store check-ins performed while offline, synchronise them when connectivity returns, and reject conflicting check-ins with a stated reason.
+- **FR-11 Offline Check-In** The system shall store check-in records locally when they are created and preserve them after application restart.
   - Priority: Must
-  - Source: UR-08,FR-16
+  - Source: UR-08,FR-16 (adapted for CLI release)
   - Verification: Test
 - **FR-12 Monthly Reports** The system shall generate a monthly club report showing events, registrations, check-ins and no-shows.
   - Priority: Should
@@ -138,6 +139,34 @@ The system shall provide a text-based CLI. Users shall select an operation throu
 - **FR-13 Search Records** The system shall allow authorised users to search clubs, events and registrations by identifier or name.
   - Priority: Should
   - Source: In-scope requirements 
+  - Verification: Test
+- **FR-14 Club Records Maintenance** The system shall allow an administrator to create, update and delete club records.
+  - Priority: Must
+  - Source: In-scope requirements
+  - Verification: Test
+- **FR-15 Event Update** The system shall allow an organiser or administrator to update event details before the event start time.
+  - Priority: Must
+  - Source: In-scope requirements
+  - Verification: Test
+- **FR-16 Event Cancellation** The system shall allow an organiser or administrator to cancel an event.
+  - Priority: Must 
+  - Source: In-scope requirements 
+  - Verification: Test
+- **FR-17 Attendance Export** The system shall allow an authorised administrator to export attendance records to a CSV file.
+  - Priority: Should 
+  - Source: Product overview 
+  - Verification: Demonstration
+- **FR-18 User Role Selection** The system shall require the current user role to be spedified before executing role-restricted operations.`
+  - Priority: Must
+  - Source: Access-control requirement
+  - Verification: Test
+- **FR-19 Duplicate Registration Prevention** The system shall reject a registration request when the student is already registered for the selected event.
+  - Priority: Must 
+  - Source: Interview Notes 
+  - Verification: Automated boundary test
+- **FR-20 Duplicate Check-In Prevention** The system shall reject a check-in request when the student has already been checked in for the selected event.
+  - Priority: Must 
+  - Source: Interview Notes 
   - Verification: Test
 ### 3.3 Usability
 - **NFR-U01** At least 90% of first-time users shall successfully register for an event within 60 seconds.
@@ -211,10 +240,10 @@ The data inventory identifies studentId, name, phone, email and attendance, with
   - Load/condition: Local deployment on the supported operating system.
   - Source: Lab-03 data inventory and local-file storage constraint.
   - Verification: Inspection of file permissions and access test.
-- **NFR-S07** The system shall mask studentId values when displayed to organisers.
+- **NFR-S07** The system shall display full studentId values to organisers only for events they manage and shall mask studentId values in reports, logs and exports that do not require identification.
   - Source: Lab-03 Data Inventory
   - Verification: Inspection
-- **NFR-S08** The system shall delete student records six months after graduation.
+- **NFR-S08** The system shall suport deletion of student recordss according to institution-defined retention rules.
   - Source: Lab-03 Data Inventory
   - Verification: Inspection
 - **NFR-S09** The system shall delete phone numbers immediately when consent is withdrawn.
@@ -243,6 +272,13 @@ The data inventory identifies studentId, name, phone, email and attendance, with
 |FR-11|Test|
 |FR-12|Demonstration|
 |FR-13|Test|
+|FR-14|Test|
+|FR-15|Test|
+|FR-16|Test|
+|FR-17|Demonstration|
+|FR-18|Test|
+|FR-19|Test|
+|FR-20|Test|
 |NFR-U01|User Test|
 |NFR-U02|User Test|
 |NFR-U03|Test|
