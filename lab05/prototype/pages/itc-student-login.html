@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITC Club Hub — Student Login</title>
+    <meta
+      name="description"
+      content="Student login for the Institute of Technology of Cambodia Club Hub."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "Arial", "sans-serif"] },
+            colors: { canvas: "#d0daec", royal: "#0d55c9" },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans text-[#111217] antialiased">
+    <main
+      class="flex min-h-[calc(100vh-26px)] flex-col items-center bg-canvas px-5 pt-[38px]"
+    >
+      <div
+        class="flex h-9 w-full max-w-[680px] items-center justify-center gap-3 rounded-full bg-white px-7 text-[12px] shadow-sm"
+      >
+        <span class="text-[#55565c]"
+          >Institute of Technology of Cambodia (ITC)</span
+        >
+        <span class="font-semibold text-[#1851b5]">• OFFICIAL PORTAL •</span>
+        <span class="text-[#4f5055]">វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា</span>
+      </div>
+
+      <section
+        class="mt-[93px] h-[520px] w-full max-w-[480px] translate-x-[2px] rounded-[20px] bg-white px-4 py-[14px] shadow-[0_3px_12px_rgba(38,55,90,0.04)]"
+        aria-labelledby="login-title"
+      >
+        <div
+          class="grid h-[60px] grid-cols-[90px_repeat(3,1fr)] rounded-[19px] bg-[#e4e9f1] p-[10px] text-center"
+        >
+          <div
+            class="flex flex-col items-center justify-center rounded-[14px] bg-white text-[#164cae] shadow-sm"
+          >
+            <i data-lucide="graduation-cap" class="h-4 w-4"></i>
+            <span class="mt-0.5 text-[14px]">Student</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-[#707784]">
+            <i data-lucide="users" class="h-4 w-4"></i>
+            <span class="mt-0.5 text-[14px]">Club Leader</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-[#707784]">
+            <i data-lucide="calendar-days" class="h-4 w-4"></i>
+            <span class="mt-0.5 text-[14px]">Organiser</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-[#707784]">
+            <i data-lucide="shield-half" class="h-4 w-4"></i>
+            <span class="mt-0.5 text-[14px]">Admin</span>
+          </div>
+        </div>
+
+        <div class="px-2">
+          <div class="mt-[14px] flex items-center justify-between gap-2">
+            <h1
+              id="login-title"
+              class="text-[24px] font-bold tracking-[-0.025em]"
+            >
+              Student Login
+            </h1>
+            <span
+              class="rounded-full bg-[#e7edff] px-3 py-1.5 text-[11px] font-medium text-[#3154b7]"
+              >Active Student ID Required</span
+            >
+          </div>
+
+          <p
+            class="mt-1 max-w-[335px] text-[13px] leading-[17px] text-[#777d89]"
+          >
+            Access your club memberships, registered event QR passes, and campus
+            activity
+          </p>
+
+          <form class="mt-[22px]" onsubmit="return false;">
+            <label for="student-id" class="text-[13px] font-semibold"
+              >Student ID or University Email</label
+            >
+            <input
+              id="student-id"
+              type="text"
+              autocomplete="username"
+              class="mt-1 h-10 w-full rounded-xl border border-transparent bg-[#f4f6fb] px-3 text-sm outline-none focus:border-[#b7c9f4]"
+            />
+
+            <div class="mt-5 flex items-center justify-between">
+              <label for="password" class="text-[13px] font-semibold"
+                >Password</label
+              >
+              <a href="#" class="text-[12px] text-[#2354b8]"
+                >Forgot student password?</a
+              >
+            </div>
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              class="mt-1 h-10 w-full rounded-xl border border-transparent bg-[#f4f6fb] px-3 text-sm outline-none focus:border-[#b7c9f4]"
+            />
+
+            <div
+              class="mt-[22px] flex items-center justify-between text-[12px]"
+            >
+              <label class="flex items-center gap-1.5 text-[#707681]">
+                <input
+                  type="checkbox"
+                  class="h-3.5 w-3.5 rounded-sm border-[#c5c9d1] accent-[#0d55c9]"
+                />
+                Remember my student credentials
+              </label>
+              <span class="text-[#8a8e97]">GIC / IIC / GEE / GCI</span>
+            </div>
+
+            <a
+              href="itc-event-dashboard.html"
+              type="submit"
+              class="mt-4 flex h-[45px] w-full items-center justify-center gap-2 rounded-[16px] bg-royal text-[14px] font-semibold text-white shadow-sm"
+            >
+              Sign In as Student
+              <i
+                data-lucide="arrow-right"
+                class="h-[17px] w-[17px] fill-white"
+              ></i>
+            </a>
+          </form>
+
+          <p class="mt-[22px] text-center text-[12px] text-[#2354b8]">
+            New ITC student? <a href="#">Activate University Account</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+    </script>
+  </body>
+</html>

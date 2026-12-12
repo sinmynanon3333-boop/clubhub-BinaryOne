@@ -1,0 +1,35 @@
+req_id,source,story_ids,design_element,test_name,status
+FR-01,UR-01;FR-01,US-06,TBD (Lab-06),EventService_ListsPublishedEventsByStartDate,planned
+FR-02,UR-02;FR-02,US-07,TBD (Lab-06),RegistrationService_RegistersStudentWhenSeatAvailable,planned
+FR-03,UR-02;FR-03,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-04,UR-03;FR-04,US-08,TBD (Lab-06),WaitingListService_OffersFreedSeatToFirstInQueue,planned
+FR-05,UR-04;FR-05,US-09,TBD (Lab-06),RegistrationService_CancelsBeforeDeadline,planned
+FR-06,UR-04;FR-06,US-09,TBD (Lab-06),RegistrationService_RejectsCancellationAfterDeadline,planned
+FR-07,UR-04;FR-07,US-09,TBD (Lab-06),RegistrationService_ReleasesSeatOnCancellation,planned
+FR-08,UR-06;FR-12,US-03,TBD (Lab-06),EventService_CreatesEventWithRequiredFields,planned
+FR-09,UR-07;FR-14,US-10,TBD (Lab-06),EventApprovalService_ApprovesRejectsOrUnpublishes,planned
+FR-10,UR-08;FR-15,US-11,TBD (Lab-06),CheckInService_RecordsCheckInTime,planned
+FR-11,UR-08;FR-16,US-12;US-13,TBD (Lab-06),OfflineCheckInQueue_SyncsAndRejectsConflicts,planned
+FR-12,UR-10;FR-17,US-14,TBD (Lab-06),ReportService_GeneratesMonthlyClubReport,planned
+FR-13,In-scope requirements,US-15,TBD (Lab-06),SearchService_FindsRecordsByIdOrName,planned
+NFR-U01,QAS-03,US-07,TBD (Lab-06),RegistrationFlow_FirstTimeUsersFinishWithin60Seconds,planned
+NFR-U02,QAS-03,US-07,TBD (Lab-06),RegistrationFlow_RequiresAtMostFourActions,planned
+NFR-U03,QAS-03,US-07,TBD (Lab-06),RegistrationService_ShowsConfirmationOnSuccess,planned
+NFR-U04,R5 Accessibility Checklist,,TBD (Lab-06),Cli_ShowsDescriptiveErrorsAndHelp,gap
+NFR-P01,QAS-02,US-11,TBD (Lab-06),CheckInService_CompletesOnlineCheckInWithin2Seconds,planned
+NFR-P02,QAS-02,US-11,TBD (Lab-06),CheckInService_Processes200CheckInsWithin10Minutes,planned
+NFR-P03,QAS-02,US-13,TBD (Lab-06),OfflineCheckInQueue_SyncsWithin60Seconds,planned
+NFR-R01,R7 Requirements (Classified),,TBD (Lab-06),CsvRepository_PreservesValidRecordsOnBadFile,gap
+NFR-R02,R7 Requirements (Classified),,TBD (Lab-06),CsvRepository_PersistsBeforeSuccessMessage,gap
+NFR-R03,R7 Requirements (Classified),,TBD (Lab-06),CsvRepository_ReportsErrorOnWriteFailure,gap
+NFR-R04,QAS-01,,TBD (Lab-06),AvailabilityReport_MeetsMonthlyTarget,gap
+NFR-R05,QAS-01,US-07,TBD (Lab-06),RegistrationRepository_KeepsConfirmedRegistrationsAfterRestart,planned
+NFR-S01,Lab-03 Data Inventory,,TBD (Lab-06),StudentProfile_StoresOnlyRequiredFields,gap
+NFR-S02,Lab-03 Data Inventory,,TBD (Lab-06),AccessPolicy_RestrictsRegistrationDetailsToAuthorisedRoles,gap
+NFR-S03,Lab-03 Data Inventory,,TBD (Lab-06),AccessPolicy_RestrictsContactDetailsToOwnerAndAdmin,gap
+NFR-S04,Lab-03 Data Inventory,,TBD (Lab-06),Logger_RedactsPhoneAndEmail,gap
+NFR-S05,Lab-03 Data Inventory,US-02;US-10,TBD (Lab-06),AccessPolicy_RejectsOperationWithoutPermission,planned
+NFR-S06,Lab-03 Data Inventory,,TBD (Lab-06),DataFilePermissions_RestrictAccessToAuthorisedAccounts,gap
+NFR-S07,Lab-03 Data Inventory,US-11,TBD (Lab-06),StudentView_MasksStudentIdForOrganisers,planned
+NFR-S08,Lab-03 Data Inventory,,TBD (Lab-06),RetentionService_DeletesRecordsSixMonthsAfterGraduation,gap
+NFR-S09,Lab-03 Data Inventory,,TBD (Lab-06),ConsentService_DeletesPhoneOnConsentWithdrawal,gap

@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITC Club Hub — Event Dashboard</title>
+    <meta
+      name="description"
+      content="ITC Club Hub event discovery, passes, cancellations, and reminder dashboard."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "Arial", "sans-serif"] },
+            colors: {
+              canvas: "#d0daec",
+              soft: "#f4f5fa",
+              brand: "#0d47b8",
+              deep: "#0646bd",
+              success: "#087a43",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-canvas font-sans text-[#111218] antialiased">
+    <header
+      class="flex h-12 items-center border-b border-[#eceef4] bg-white px-5"
+    >
+      <div class="flex items-center gap-2">
+        <span class="h-[9px] w-[9px] rounded-full bg-[#ff6259]"></span>
+        <span class="h-[9px] w-[9px] rounded-full bg-[#ffbd2e]"></span>
+        <span class="h-[9px] w-[9px] rounded-full bg-[#28c840]"></span>
+      </div>
+      <div
+        class="ml-6 flex h-6 w-6 items-center justify-center rounded-md bg-brand text-[8px] font-extrabold text-white"
+      >
+        ITC
+      </div>
+      <span class="ml-2 text-[13px] font-semibold">Club Hub</span>
+      <div class="ml-auto flex items-center gap-5">
+        <label
+          class="flex h-7 w-[195px] items-center gap-2 rounded-full bg-soft px-3 text-[#9a9eaa]"
+        >
+          <i data-lucide="search" class="h-3.5 w-3.5"></i>
+          <input
+            type="search"
+            placeholder="Quick search..."
+            class="w-full bg-transparent text-[10px] outline-none placeholder:text-[#9a9eaa]"
+          />
+        </label>
+        <i data-lucide="bell" class="h-4 w-4 text-[#343844]"></i>
+        <div class="flex items-center gap-2">
+          <span
+            class="flex h-6 w-6 items-center justify-center rounded-full bg-[#153da4] text-[9px] font-semibold text-white"
+            >SC</span
+          >
+          <span class="text-[10px]">Sophea Chan</span>
+        </div>
+      </div>
+    </header>
+
+    <section
+      class="mx-5 mt-[2px] flex h-[54px] items-center justify-between rounded-xl bg-white px-3 shadow-[0_1px_4px_rgba(30,40,70,0.02)]"
+      aria-label="Event Lifecycle Overview"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eef4ff] text-brand"
+        >
+          <i data-lucide="trending-up" class="h-4 w-4"></i>
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-[15px] font-bold">Event Lifecycle Overview</h1>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0b8a4b]"></span>
+            <span class="text-[9px] text-[#438066]">Active Session</span>
+          </div>
+          <p class="mt-0.5 text-[10px] text-[#737985]">
+            Track event discovery, active passes, cancellations, and reminder
+            alerts
+          </p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-4 rounded-lg bg-soft px-3 py-2 text-[9px] text-[#747986]"
+      >
+        <span class="flex items-center gap-1.5"
+          ><i data-lucide="scan-line" class="h-3.5 w-3.5 text-brand"></i
+          ><b class="text-brand">14</b> Browse</span
+        >
+        <span class="text-[#c8ccd6]">·</span>
+        <span class="flex items-center gap-1.5"
+          ><i data-lucide="ticket-check" class="h-3.5 w-3.5 text-success"></i
+          ><b class="text-success">3</b> Active</span
+        >
+        <span class="text-[#c8ccd6]">·</span>
+        <span class="flex items-center gap-1.5"
+          ><i data-lucide="calendar-x-2" class="h-3.5 w-3.5 text-[#c75b5b]"></i
+          ><b class="text-[#c75b5b]">1</b> Cancelled</span
+        >
+        <span class="text-[#c8ccd6]">·</span>
+        <span class="flex items-center gap-1.5"
+          ><i data-lucide="bell-ring" class="h-3.5 w-3.5 text-brand"></i
+          ><b class="text-brand">2</b> Queued</span
+        >
+      </div>
+    </section>
+
+    <main
+      class="mx-5 mt-2 grid h-[750px] grid-cols-[1fr_1fr_.735fr] gap-5 w-50% px-5"
+    >
+      <section
+        class="rounded-xl bg-white p-1 h1"
+        aria-labelledby="discover-title"
+      >
+        <div class="flex items-center justify-between">
+          <h2
+            id="discover-title"
+            class="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#0753c9] h1"></span> Discover
+            &amp; Register
+          </h2>
+          <span class="text-[13px] font-medium text-[#2459bd]"
+            >14 Available</span
+          >
+        </div>
+
+        <label
+          class="mt-1.5 flex h-7 items-center gap-2 rounded-md bg-soft px-3 text-[#9398a5]"
+        >
+          <i data-lucide="search" class="h-3.5 w-3.5"></i>
+          <input
+            type="search"
+            placeholder="Filter by club, tech stack, lab room..."
+            class="w-full bg-transparent text-[10px] outline-none placeholder:text-[#9398a5]"
+          />
+        </label>
+
+        <div class="mt-1.5 flex gap-1.5 text-[13px]">
+          <button
+            type="button"
+            class="rounded-full bg-[#0753c9] px-3 py-0.5 font-medium text-white"
+          >
+            All Disciplines
+          </button>
+          <button type="button" class="rounded-full bg-soft px-3 py-0.5">
+            Robotics
+          </button>
+          <button type="button" class="rounded-full bg-soft px-3 py-0.5">
+            Fullstack Dev
+          </button>
+          <button type="button" class="rounded-full bg-soft px-3 py-0.5">
+            Career
+          </button>
+          <button type="button" class="rounded-full bg-soft px-3 py-0.5">
+            Cybersecurity
+          </button>
+        </div>
+
+        <div class="mt-0.5">
+          <article class="h-auto rounded-lg bg-soft p-3">
+            <div class="flex items-center text-[9px]">
+              <span class="font-semibold text-[#2459bd]"
+                >ITC Robotics Society</span
+              ><span class="mx-2 text-[#b6bbc6]">•</span>
+              <span class="rounded bg-[#dcf6e6] px-1.5 py-0.5 text-[#218155]"
+                >Stage 2 Ready</span
+              >
+              <span
+                class="ml-auto rounded bg-[#e9edf8] px-2 py-1 text-[#75809a]"
+                >Tomorrow</span
+              >
+            </div>
+            <h3 class="mt-1.5 whitespace-nowrap text-[14px] font-semibold">
+              AI &amp; Computer Vision Workshop
+            </h3>
+            <p class="mt-1.5 text-[10px] text-[#7c828e]">
+              Hands-on YOLOv8 deployment on embedded NVIDIA Jetson platforms.
+            </p>
+            <div class="mt-2 flex items-center gap-4 text-[9px] text-[#7c828e]">
+              <span class="flex items-center gap-1"
+                ><i data-lucide="clock-3" class="h-3 w-3"></i>14:00 -
+                16:30</span
+              >
+              <span class="flex items-center gap-1"
+                ><i data-lucide="map-pin" class="h-3 w-3"></i>Lab 402</span
+              >
+              <span class="ml-auto font-semibold text-[#2459bd]"
+                >42 / 50 Filled</span
+              >
+            </div>
+            <div class="mt-1.5 h-1 rounded-full bg-[#e1e5ef]">
+              <div class="h-full w-[84%] rounded-full bg-[#0753c9]"></div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="flex items-center gap-1.5 text-[9px] text-[#60816f]"
+                ><i
+                  data-lucide="badge-check"
+                  class="h-3.5 w-3.5 text-success"
+                ></i
+                >Fast-track QR generated on RSVP</span
+              >
+              <button
+                type="button"
+                class="flex h-7 items-center gap-1.5 rounded-lg bg-[#0753c9] px-3 text-[9px] font-medium text-white"
+              >
+                <i data-lucide="user-plus" class="h-3.5 w-3.5"></i>Register Now
+              </button>
+            </div>
+          </article>
+
+          <article class="mt-3 h-auto rounded-lg bg-soft p-3">
+            <div class="flex items-center text-[9px]">
+              <span class="font-semibold text-[#2459bd]"
+                >GDG Campus Chapter</span
+              ><span class="mx-2 text-[#b6bbc6]">•</span>
+              <span class="rounded bg-[#e6f0ff] px-1.5 py-0.5 text-[#3971b9]"
+                >Free Entry</span
+              >
+              <span
+                class="ml-auto rounded bg-[#e9edf8] px-2 py-1 text-[#75809a]"
+                >May 26</span
+              >
+            </div>
+            <h3 class="mt-1.5 whitespace-nowrap text-[14px] font-semibold">
+              Next.js 15 Fullstack Bootcamp
+            </h3>
+            <p class="mt-1.5 text-[10px] text-[#7c828e]">
+              Server Actions, Turbopack, and edge caching architecture patterns.
+            </p>
+            <div class="mt-2 flex items-center gap-4 text-[9px] text-[#7c828e]">
+              <span class="flex items-center gap-1"
+                ><i data-lucide="clock-3" class="h-3 w-3"></i>09:00 -
+                12:00</span
+              >
+              <span class="flex items-center gap-1"
+                ><i data-lucide="map-pin" class="h-3 w-3"></i>Auditorium A</span
+              >
+              <span class="ml-auto font-semibold text-success"
+                >110 / 150 Filled</span
+              >
+            </div>
+            <div class="mt-1.5 h-1 rounded-full bg-[#e1e5ef]">
+              <div class="h-full w-[73%] rounded-full bg-success"></div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="text-[9px] text-[#7c828e]"
+                >40 spots open • Instant confirmation</span
+              >
+              <button
+                type="button"
+                class="flex h-7 items-center gap-1.5 rounded-lg bg-success px-3 text-[9px] font-medium text-white"
+              >
+                <i data-lucide="ticket" class="h-3.5 w-3.5"></i>RSVP Free
+              </button>
+            </div>
+          </article>
+
+          <article class="mt-1 h-auto rounded-lg bg-soft p-3">
+            <div class="flex items-center text-[9px]">
+              <span class="font-semibold text-[#2459bd]"
+                >ITC Career Guidance Cell</span
+              ><span class="mx-2 text-[#b6bbc6]">•</span>
+              <span class="text-[#7b8190]">Career Networking</span>
+              <span
+                class="ml-auto rounded bg-[#e9edf8] px-2 py-1 text-[#75809a]"
+                >May 29</span
+              >
+            </div>
+            <h3 class="mt-1.5 whitespace-nowrap text-[14px] font-semibold">
+              ITC Career Fair 2025: Engineering Futures
+            </h3>
+            <div class="mt-2 flex items-center gap-4 text-[9px] text-[#7c828e]">
+              <span class="flex items-center gap-1"
+                ><i data-lucide="clock-3" class="h-3 w-3"></i>13:00 -
+                17:00</span
+              >
+              <span class="flex items-center gap-1"
+                ><i data-lucide="map-pin" class="h-3 w-3"></i>Main Hall</span
+              >
+              <span class="ml-auto">Open Access</span>
+            </div>
+            <div class="mt-3.5 flex items-center justify-between">
+              <span class="text-[9px] text-[#7c828e]"
+                >28 tech &amp; engineering partners attending</span
+              >
+              <button
+                type="button"
+                class="flex h-7 items-center gap-1.5 rounded-lg bg-[#e6edfc] px-3 text-[9px] font-medium text-[#2459bd]"
+              >
+                <i data-lucide="user-plus" class="h-3.5 w-3.5"></i>Register
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="rounded-xl bg-white p-3" aria-labelledby="manage-title">
+        <div class="flex items-center justify-between">
+          <h2
+            id="manage-title"
+            class="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]"
+          >
+            <span class="h-2 w-2 rounded-full bg-success"></span> Manage &amp;
+            Cancel
+          </h2>
+          <span
+            class="rounded bg-[#e4f5e9] px-2 py-1 text-[9px] font-medium text-success"
+            >3 Active Passes</span
+          >
+        </div>
+
+        <div
+          class="mt-2 flex gap-2 rounded-lg bg-soft p-1.5 text-[9px] leading-3 text-[#6f7582]"
+        >
+          <i
+            data-lucide="info"
+            class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3971b9]"
+          ></i>
+          <p>
+            Cancelling frees your seat automatically to waitlisted peers and
+            logs an instant verification trail.
+          </p>
+        </div>
+
+        <article class="mt-1.5 rounded-lg bg-soft p-3 mb-2">
+          <div class="flex items-start">
+            <div>
+              <div class="flex items-center gap-2 text-[9px]">
+                <span class="h-2 w-2 rounded-full bg-success"></span>
+                <span class="text-[15px] font-semibold text-success"
+                  >Confirmed</span
+                >
+                <span class="text-[#7d8492]">• Pass #ITC-9481</span>
+              </div>
+              <h3 class="mt-1 text-[14px] font-semibold">
+                Autonomous Drones &amp; ROS 2
+              </h3>
+            </div>
+            <i data-lucide="qr-code" class="ml-auto h-5 w-5 text-[#2459bd]"></i>
+          </div>
+          <dl class="mt-2 space-y-1.5 text-[10px]">
+            <div class="flex justify-between">
+              <dt class="text-[#818793]">Schedule:</dt>
+              <dd class="font-medium">May 22 • 14:00 - 16:30</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[#818793]">Location:</dt>
+              <dd class="font-semibold">STEM Rm 402 (Desk B12)</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[#818793]">Waitlist Status:</dt>
+              <dd class="font-medium text-[#cf6262]">2 students in queue</dd>
+            </div>
+          </dl>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-[9px] text-[#8b909c]"
+              >Cancel ≥ 3h prior to preserve score</span
+            >
+            <button
+              type="button"
+              class="flex h-7 items-center gap-1.5 rounded-lg bg-[#f9e8e8] px-3 text-[9px] text-[#c95858]"
+            >
+              <i data-lucide="calendar-x-2" class="h-3.5 w-3.5"></i>Cancel Seat
+            </button>
+          </div>
+        </article>
+
+        <article class="mt-0 rounded-lg bg-soft p-3">
+          <div class="flex items-start">
+            <div>
+              <div class="flex items-center gap-2 text-[9px]">
+                <span class="h-2 w-2 rounded-full bg-success"></span>
+                <span class="text-[15px] font-semibold text-success"
+                  >Confirmed</span
+                >
+                <span class="text-[#7d8492]">• Pass #ITC-8820</span>
+              </div>
+              <h3 class="mt-1 text-[14px] font-semibold">
+                GDG Weekly Tech Sprint
+              </h3>
+            </div>
+            <i data-lucide="qr-code" class="ml-auto h-5 w-5 text-[#2459bd]"></i>
+          </div>
+          <dl class="mt-2 space-y-1.5 text-[10px]">
+            <div class="flex justify-between">
+              <dt class="text-[#818793]">Schedule:</dt>
+              <dd class="font-medium">May 24 • 17:00 (Evening)</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[#818793]">Venue:</dt>
+              <dd class="font-semibold">Co-Working Lounge Rm 102</dd>
+            </div>
+          </dl>
+          <div class="mt-1.5 flex items-center justify-between">
+            <span class="text-[9px] text-[#8b909c]">Open check-in</span>
+            <button
+              type="button"
+              class="flex h-7 items-center gap-1.5 rounded-lg bg-[#e8ebf3] px-3 text-[9px] text-[#727887]"
+            >
+              <i data-lucide="calendar-x-2" class="h-3.5 w-3.5"></i>Cancel Pass
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="mt-2.5 rounded-lg border border-dashed border-[#d9dce5] p-2.5"
+        >
+          <div class="flex items-center text-[9px]">
+            <span class="flex items-center gap-1.5 text-[#cf6262]"
+              ><i data-lucide="x-circle" class="h-3 w-3"></i>Withdrawn on May
+              18</span
+            >
+            <span class="ml-auto rounded bg-soft px-2 py-1 text-[#9297a2]"
+              >Seat Released</span
+            >
+          </div>
+          <h3 class="mt-1.5 text-[13px] font-semibold text-[#565b66]">
+            Sports Union Badminton Tryouts
+          </h3>
+          <div class="mt-2 flex items-center justify-between text-[9px]">
+            <span class="text-[#9297a2]">Auditorium Gymnasium Hall</span>
+            <button
+              type="button"
+              class="flex items-center gap-1.5 text-[#3971b9]"
+            >
+              <i data-lucide="rotate-ccw" class="h-3 w-3"></i>Re-Register
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="rounded-xl bg-white p-3" aria-labelledby="reminders-title">
+        <div class="flex items-center justify-between">
+          <h2
+            id="reminders-title"
+            class="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#0753c9]"></span> Reminders
+          </h2>
+          <i data-lucide="settings" class="h-3.5 w-3.5 text-[#7f8490]"></i>
+        </div>
+
+        <article class="mt-1.5 h-[158px] rounded-lg bg-deep p-2.5 text-white">
+          <div class="flex items-center justify-between text-[9px]">
+            <span class="flex items-center gap-1 font-semibold"
+              ><i data-lucide="alarm-clock" class="h-3 w-3"></i>IMMINENT
+              START</span
+            >
+            <span class="font-semibold">T-Minus 02:00:00</span>
+          </div>
+          <h3 class="mt-2 text-[12px] font-semibold">
+            Drone Masterclass @ STEM 402
+          </h3>
+          <p class="mt-1 text-[9px] leading-[14px] text-[#d6e4ff]">
+            Session begins at 14:00. Room doors lock at 14:10.
+          </p>
+          <div
+            class="mt-2 flex items-center justify-between rounded-md bg-[#0a3894] px-2 py-2 text-[8px]"
+          >
+            <span class="flex items-center gap-1"
+              ><i data-lucide="mail" class="h-3 w-3"></i>ITC Email</span
+            >
+            <span class="flex items-center gap-1"
+              ><i data-lucide="send" class="h-3 w-3"></i>Telegram</span
+            >
+            <span class="flex items-center gap-1"
+              ><i data-lucide="bell" class="h-3 w-3"></i>Push</span
+            >
+          </div>
+          <div class="mt-2 flex items-center gap-2">
+            <button
+              type="button"
+              class="flex-1 text-left text-[9px] text-[#d6e4ff]"
+            >
+              Snooze 30m
+            </button>
+            <button
+              type="button"
+              class="flex items-center gap-1.5 rounded bg-white px-3 py-1.5 text-[9px] font-medium text-[#174799]"
+            >
+              <i data-lucide="book-open" class="h-3 w-3"></i>Directions
+            </button>
+          </div>
+        </article>
+
+        <article class="mt-2.5 border-b border-[#eff0f4] pb-1">
+          <div class="flex items-center justify-between text-[9px]">
+            <span class="flex items-center gap-1.5 font-medium text-[#2459bd]"
+              ><i data-lucide="alarm-clock" class="h-3 w-3"></i>SCHEDULED
+              REMINDER</span
+            >
+            <span class="text-[#9297a2]">Tomorrow 09:00</span>
+          </div>
+          <h3 class="mt-2 text-[11px] font-semibold">
+            Next.js Bootcamp Seat Preparation
+          </h3>
+          <div class="mt-3 space-y-2 text-[9px] text-[#7c828e]">
+            <div class="flex items-center justify-between">
+              <span>Send SMS/Telegram 1h before</span
+              ><span class="h-3 w-3 rounded-sm bg-[#0753c9]"></span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Sync to Google Calendar</span
+              ><span class="h-3 w-3 rounded-sm bg-[#0753c9]"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mt-4 rounded-lg bg-[#dcf8e5] p-2.5">
+          <div class="flex items-center justify-between text-[8px]">
+            <span class="flex items-center gap-1 font-semibold text-success"
+              ><i data-lucide="zap" class="h-3 w-3"></i>SEAT OPEN ALERT</span
+            >
+            <span class="text-[#7e9a88]">Just now</span>
+          </div>
+          <h3 class="mt-2 text-[11px] font-semibold text-success">
+            CyberSec Lab Seat Unlocked!
+          </h3>
+          <p class="mt-1 text-[9px] leading-[13px] text-[#58826a]">
+            A student just withdrew their booking. 1 slot available for priority
+            claiming.
+          </p>
+          <button
+            type="button"
+            class="mt-2 flex h-7 w-full items-center justify-center gap-1.5 rounded bg-success text-[9px] font-medium text-white"
+          >
+            <i data-lucide="armchair" class="h-3.5 w-3.5"></i>Claim This Seat
+          </button>
+        </article>
+      </aside>
+    </main>
+
+    <footer
+      class="flex h-7 items-center justify-between px-5 text-[9px] text-[#767c88]"
+    >
+      <div class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+        <span
+          ><b class="font-semibold text-[#3f4652]">ITC Campus Network</b>
+          (14ms)</span
+        >
+        <span class="mx-1 text-[#c3c7cf]">•</span>
+        <span>Phnom Penh Campus Core</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Spring Semester 2025</span><span class="text-[#c3c7cf]">•</span
+        ><span class="font-semibold text-[#3f4652]">v2.4.0</span>
+      </div>
+    </footer>
+    <!-- Register Modal -->
+    <div
+      id="register-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1530]/50 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
+      >
+        <!-- Header -->
+        <div class="flex items-start justify-between bg-deep p-5 text-white">
+          <div>
+            <p
+              class="text-[10px] font-semibold uppercase tracking-wider text-[#d6e4ff]"
+            >
+              Register for event
+            </p>
+            <h3
+              id="modal-title"
+              class="mt-1 text-[18px] font-bold leading-tight"
+            ></h3>
+            <p id="modal-club" class="mt-1 text-[11px] text-[#d6e4ff]"></p>
+          </div>
+          <button
+            id="modal-close"
+            type="button"
+            aria-label="Close"
+            class="rounded-md p-1 text-[#d6e4ff] hover:bg-white/10 hover:text-white"
+          >
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <!-- Event info -->
+        <div class="p-5">
+          <p
+            id="modal-desc"
+            class="mb-4 text-[12px] leading-5 text-[#6f7582]"
+          ></p>
+          <dl class="space-y-3 rounded-xl bg-soft p-4 text-[12px]">
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#818793]">Date</dt>
+              <dd id="modal-date" class="font-semibold"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#818793]">Time</dt>
+              <dd id="modal-time" class="font-semibold"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#818793]">Location</dt>
+              <dd id="modal-location" class="font-semibold"></dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-[#818793]">Availability</dt>
+              <dd id="modal-capacity" class="font-semibold text-brand"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-end gap-2 border-t border-[#eceef4] px-5 py-4">
+          <button
+            id="modal-cancel"
+            type="button"
+            class="rounded-lg bg-[#e8ebf3] px-4 py-2 text-[12px] font-medium text-[#505663] hover:bg-[#dde1ec]"
+          >
+            Cancel
+          </button>
+          <button
+            id="modal-confirm"
+            type="button"
+            class="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-[12px] font-medium text-white hover:bg-deep"
+          >
+            <i data-lucide="check" class="h-3.5 w-3.5"></i>Confirm Register
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-10 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-lg bg-success px-4 py-2 text-[12px] font-medium text-white shadow-lg"
+    ></div>
+
+    <script>
+      (function () {
+        const modal = document.getElementById("register-modal");
+        const toast = document.getElementById("toast");
+        const $ = (id) => document.getElementById(id);
+        let activeButton = null;
+
+        function openModal(btn) {
+          const card = btn.closest("article");
+          const meta = card.querySelector(".gap-4")?.children || [];
+          activeButton = btn;
+
+          $("modal-title").textContent = card
+            .querySelector("h3")
+            .textContent.trim();
+          $("modal-club").textContent = card
+            .querySelector("span.font-semibold")
+            .textContent.trim();
+          $("modal-desc").textContent =
+            card.querySelector("p")?.textContent.trim() || "";
+          $("modal-date").textContent =
+            card.querySelector("div > span.ml-auto")?.textContent.trim() || "—";
+          $("modal-time").textContent = meta[0]?.textContent.trim() || "—";
+          $("modal-location").textContent = meta[1]?.textContent.trim() || "—";
+          $("modal-capacity").textContent = meta[2]?.textContent.trim() || "—";
+
+          $("modal-desc").classList.toggle(
+            "hidden",
+            !$("modal-desc").textContent,
+          );
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+          $("modal-confirm").focus();
+        }
+
+        function closeModal() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          activeButton = null;
+        }
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.remove("hidden");
+          toast.classList.add("flex");
+          setTimeout(() => {
+            toast.classList.add("hidden");
+            toast.classList.remove("flex");
+          }, 2500);
+        }
+
+        // Attach to the register buttons in "Discover & Register"
+        document
+          .querySelectorAll('[aria-labelledby="discover-title"] article button')
+          .forEach((btn) =>
+            btn.addEventListener("click", () => openModal(btn)),
+          );
+
+        $("modal-cancel").addEventListener("click", closeModal);
+        $("modal-close").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !modal.classList.contains("hidden"))
+            closeModal();
+        });
+
+        $("modal-confirm").addEventListener("click", () => {
+          const title = $("modal-title").textContent;
+          if (activeButton) {
+            activeButton.disabled = true;
+            activeButton.classList.add("opacity-60", "cursor-not-allowed");
+            activeButton.innerHTML = "Registered ✓";
+          }
+          closeModal();
+          showToast("You're registered for " + title);
+        });
+      })();
+    </script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+    </script>
+  </body>
+</html>

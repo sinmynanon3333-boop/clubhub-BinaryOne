@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITC Club Hub — Welcome</title>
+    <meta
+      name="description"
+      content="Welcome to the Institute of Technology of Cambodia student Club Hub."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "Arial", "sans-serif"] },
+            colors: { canvas: "#d0daec", royal: "#1717f5" },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans text-[#111217] antialiased">
+    <main
+      class="flex min-h-[calc(100vh-26px)] flex-col items-center bg-canvas px-5 pt-[38px]"
+    >
+      <div
+        class="flex h-9 w-full max-w-[680px] items-center justify-center gap-3 rounded-full bg-white px-7 text-[12px] shadow-sm"
+      >
+        <span class="text-[#55565c]"
+          >Institute of Technology of Cambodia (ITC)</span
+        >
+        <span class="font-semibold text-[#1851b5]">• OFFICIAL PORTAL •</span>
+        <span class="text-[#4f5055]">វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា</span>
+      </div>
+
+      <img
+        src="https://itc.edu.kh/wp-content/uploads/2026/11/cropped-Logo-ITC-1024x1004.png"
+        alt="Institute of Technology of Cambodia logo"
+        class="mt-[42px] h-[196px] w-[196px] object-contain"
+      />
+
+      <h1 class="mt-[19px] text-center text-[16px] font-normal">
+        Welcome to ITC student <span class="text-[#2525c9]">Club Hub</span>
+      </h1>
+
+      <p
+        class="mt-[20px] max-w-[660px] text-center text-[16px] leading-[20px] text-black"
+      >
+        The central campus life&nbsp; for students of the Institute of
+        Technology of Cambodia.<br />
+        Discover 30+ engineering, robotic, and cultural societies, register for
+        workshops, and<br />
+        accelerate your university journey.
+      </p>
+
+      <a
+        href="./pages/itc-student-login.html"
+        type="button"
+        class="mt-[8px] flex h-[50px] w-[150px] items-center justify-center gap-2 rounded-[16px] bg-royal text-[13px] font-medium text-white shadow-sm"
+      >
+        Get Started
+        <i data-lucide="arrow-right" class="h-[17px] w-[17px] fill-white"></i>
+      </a>
+
+      <section
+        aria-label="Club Hub features"
+        class="mt-[20px] grid w-full max-w-[1140px] grid-cols-1 gap-6 sm:grid-cols-3 lg:-translate-x-[6px] lg:gap-[60px]"
+      >
+        <article
+          class="h-[200px] rounded-[18px] bg-white px-5 pt-6 text-center shadow-[0_2px_8px_rgba(30,50,90,0.04)]"
+        >
+          <div
+            class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0f4fc] text-[#1851b5]"
+          >
+            <i data-lucide="graduation-cap" class="h-[22px] w-[22px]"></i>
+          </div>
+          <h2 class="mt-2 text-[18px] font-bold tracking-[-0.02em]">
+            Leadership Credits
+          </h2>
+          <p
+            class="mx-auto mt-1 max-w-[280px] text-[16px] leading-[19px] text-[#7c818b]"
+          >
+            Earn verified extracurricular certifi<br
+              class="hidden lg:block"
+            />-cates endorsed by ITC Faculty Council.
+          </p>
+        </article>
+
+        <article
+          class="h-[200px] rounded-[18px] bg-white px-5 pt-6 text-center shadow-[0_2px_8px_rgba(30,50,90,0.04)]"
+        >
+          <div
+            class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf6f1] text-[#138151]"
+          >
+            <i data-lucide="phone" class="h-[21px] w-[21px]"></i>
+          </div>
+          <h2 class="mt-2 text-[18px] font-bold tracking-[-0.02em]">
+            Events &amp; Passes
+          </h2>
+          <p
+            class="mx-auto mt-1 max-w-[290px] text-[16px] leading-[19px] text-[#7c818b]"
+          >
+            One-click RSVP with instant student QR entry badges for hackathons
+            and tech talks.
+          </p>
+        </article>
+
+        <article
+          class="h-[200px] rounded-[18px] bg-white px-5 pt-6 text-center shadow-[0_2px_8px_rgba(30,50,90,0.04)]"
+        >
+          <div
+            class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0f4fc] text-[#1851b5]"
+          >
+            <i data-lucide="club" class="h-[21px] w-[21px] fill-[#1851b5]"></i>
+          </div>
+          <h2 class="mt-2 text-[18px] font-bold tracking-[-0.02em]">
+            Explore more Clubs
+          </h2>
+          <p
+            class="mx-auto mt-1 max-w-[290px] text-[16px] leading-[19px] text-[#7c818b]"
+          >
+            Robotics &amp; AI Lab, GIC on Campus, Civil Eng. Build, and ITC
+            Philanthropy &amp; Arts.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+      lucide.createIcons({ attrs: { "stroke-width": 1.9 } });
+    </script>
+  </body>
+</html>
