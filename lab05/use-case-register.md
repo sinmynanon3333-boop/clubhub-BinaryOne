@@ -38,3 +38,27 @@
 ## Postcondition
 * **Success:** A new Registration record with status "Registered" is stored for the student and event, and the event's remaining seat count is reduced by 1.
 * **Alternative flows (2a, 3a, 4a):** No confirmed seat is assigned and the active registration count remains unchanged (under 2a, the student may optionally be stored on the waiting list).
+
+## FLow Diagram
+
+```mermaid
+flowchart TD
+    A(["Student browses events, selects event & submits Student ID"]) --> B{"Is the event full?"}
+    B -- "Yes (2a)" --> C["Prompt: Event is full. Join waiting list?"]
+    C -- "Yes" --> D["Add student to Waiting List & show queue position"]
+    C -- "No" --> Z(["End: Registration Not Completed"])
+    D --> Z
+
+    B -- "No" --> E{"Is the student already registered?"}
+    E -- "Yes (3a)" --> F["Display warning: Student is already registered"]
+    F --> Z
+
+    E -- "No" --> G{"Is the event date in the future?"}
+    G -- "No (4a: Past date)" --> H["Display: Cannot register for an event in the past"]
+    H --> Z
+
+    G -- "Yes" --> I["Create Registration record with status Registered"]
+    I --> J["Increment registered count & update remaining seats"]
+    J --> K["Display seat confirmation message"]
+    K --> Y(["End: Seat Confirmed"])
+```
