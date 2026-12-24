@@ -1,4 +1,4 @@
-```plantuml
+
 @startuml
 title club-hub domain-classes
 class "Club" as E1 #E5DBFF {
@@ -48,4 +48,4 @@ E1 ..> E4
 E3 "1" -- "0..*" E5
 E5 ..> E6
 @enduml
-```
+
