@@ -1,0 +1,33 @@
+---
+title: report-sequence
+---
+sequenceDiagram
+  actor E1 as Administrator
+  participant E2 as CLI
+  participant E3 as ReportService
+  participant E4 as EventRepository
+  participant E5 as RegistrationRepository
+  E1->>E2: Request monthly report(year, month)
+  activate E2
+  E2->>E3: monthlyReport(year, month)
+  activate E3
+  E3->>E4: findByMonth(year, month)
+  activate E4
+  E4-->>E3: List of events
+  deactivate E4
+  loop For each event
+    E3->>E5: findByEvent(eventId)
+    activate E5
+    E5-->>E3: List of registrations
+    deactivate E5
+    E3->>E3: Count registrations and check-ins
+    E3->>E3: Update club activity totals
+  end
+  opt No events this month
+    E3->>E3: Create report with zero activity
+  end
+  E3->>E3: Calculate attendance rate
+  E3-->>E2: MonthlyReport
+  deactivate E3
+  E2-->>E1: Display monthly report
+  deactivate E2

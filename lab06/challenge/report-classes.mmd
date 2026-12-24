@@ -1,0 +1,51 @@
+---
+title: report-classes
+---
+classDiagram
+  class E1["ReportService"] {
+    -eventRepository: EventRepository
+    -registrationRepository: RegistrationRepository
+    +monthlyReport(year: int, month: int) MonthlyReport
+  }
+  class E2["EventRepository"] {
+    <<interface>>
+    +findByMonth(year: int, month: int) List<Event>
+  }
+  class E3["RegistrationRepository"] {
+    <<interface>>
+    +findByEvent(eventId: int) List<Registration>
+  }
+  class E4["Registration"] {
+    -registrationId: int
+    -eventId: int
+    -checkedIn: boolean
+  }
+  class E5["MonthlyReport"] {
+    -year: int
+    -month: int
+    -activities: List<ClubActivity>
+    +addActivity(activity: ClubActivity) void
+    +getActivities() List<ClubActivity>
+  }
+  class E6["Event"] {
+    -eventId: int
+    -eventName: String
+    -eventDate: Date
+    -clubId: int
+  }
+  class E7["ClubActivity"] {
+    -clubId: int
+    -clubName: String
+    -eventsHeld: int
+    -registrations: int
+    -checkIns: int
+    -attendanceRate: double
+    +calculateAttendanceRate() double
+  }
+  E7 ..> E4 : summarizes
+  E1 ..> E5 : creates
+  E5 "1" *-- "0..*" E7 : contains
+  E6 "1" --> "0..*" E4 : has
+  E1 ..> E2 : uses
+  E1 ..> E3 : uses
+  E7 ..> E6 : summarizes
