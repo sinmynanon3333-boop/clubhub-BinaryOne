@@ -1,0 +1,51 @@
+```plantuml
+@startuml
+title club-hub domain-classes
+class "Club" as E1 #E5DBFF {
+  - name: string
+  - status: ClubStatus
+  - id: int
+  - description: string
+  + publish(e: Event): void
+  + approve(): void
+}
+class "Event" as E2 #D3F9D8 {
+  - title: string
+  - start: sys_seconds
+  - capacity: int
+  - id: int
+  - location: string
+  - description: string
+  + isInPast(now: sys_seconds): bool
+}
+class "Student" as E3 #FFE3E3 {
+  - studentId: string
+  - name: string
+  - email: string
+  - phone: string [0..1]
+}
+class "«enumeration» ClubStatus" as E4 #D0EBFF {
+  Pending
+  Approved
+  Rejected
+}
+class "Registration" as E5 #FFF3BF {
+  - status: RegistrationStatus
+  - registeredAt: sys_seconds
+  - id: int
+  + cancel(now: sys_seconds, eventStart: sys_seconds): void
+  + checkIn(): void
+}
+class "«enumeration» RegistrationStatus" as E6 #FFE8CC {
+  Registered
+  Cancelled
+  CheckedIn
+  Waitlisted
+}
+E2 "1" -- "0..*" E5
+E1 "1" *-- "0..*" E2 : publishes
+E1 ..> E4
+E3 "1" -- "0..*" E5
+E5 ..> E6
+@enduml
+```
