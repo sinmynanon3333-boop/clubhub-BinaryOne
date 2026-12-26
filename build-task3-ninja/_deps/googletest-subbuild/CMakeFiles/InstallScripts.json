@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/clubhub-BinaryOne/build-task3-ninja/_deps/googletest-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
