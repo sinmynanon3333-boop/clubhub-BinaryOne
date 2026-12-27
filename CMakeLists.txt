@@ -14,6 +14,9 @@ add_library(clubhub_core
     src/event_csv.cpp               # Lab-02
     src/Student.cpp                 # Lab-03
     src/ConsoleOutput.cpp           # Lab-03
+    src/club.cpp
+    src/registration.cpp
+    src/registration_service.cpp
 )
 
 target_include_directories(clubhub_core PUBLIC include)
