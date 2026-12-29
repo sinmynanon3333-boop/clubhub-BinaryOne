@@ -1,5 +1,6 @@
 @startuml
 title Club Hub components
+<<<<<<< HEAD
 
 component "clubhub-cli" as CLI
 component "clubhub_core\n(domain and services)" as Core
@@ -22,3 +23,21 @@ RR -- Storage : provides
 Storage ..> EventsCsv : reads / writes
 Storage ..> RegistrationsCsv : reads / writes
 @enduml
+=======
+class "CLI" as E1
+class "EventsCsv" as E2
+class "RegistrationsCsv" as E3
+interface "EventRepository" as E4
+class "Storage" as E5
+interface "RegistrationRepository" as E6
+class "Core" as E7
+E5 ..> E3 : reads / writes
+E1 ..> E5 : creates
+E5 ..> E2 : reads / writes
+E7 ..> E6 : requires
+E4 -- E5 : provides
+E1 ..> E7 : uses
+E6 -- E5 : provides
+E7 ..> E4 : requires
+@enduml
+>>>>>>> cbb5b03238f1d0038e599572019dd0844738e19f

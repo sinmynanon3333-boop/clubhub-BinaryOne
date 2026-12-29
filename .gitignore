@@ -3,3 +3,6 @@ build/
 vcpkg_installed/
 .vs/
 .vscode/
+
+build-task3/
+build-task3-ninja/
