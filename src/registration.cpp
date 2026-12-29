@@ -9,13 +9,13 @@ namespace clubhub {
 // Constructor
 Registration::Registration(
     int id,
-    int eventId,
+    std::string eventId,
     std::string studentId,
-    std::chrono::sys_seconds registeredAt,
+    std::chrono::system_clock::time_point registeredAt,
     RegistrationStatus status
 )
     : id_(id),
-      eventId_(eventId),
+      eventId_(std::move(eventId)),
       studentId_(std::move(studentId)),
       status_(status),
       registeredAt_(registeredAt)
@@ -26,9 +26,9 @@ Registration::Registration(
         );
     }
 
-    if (eventId_ <= 0) {
+    if (eventId_.empty()) {
         throw std::invalid_argument(
-            "Event ID must be positive"
+            "Event ID cannot be empty"
         );
     }
 
@@ -41,8 +41,8 @@ Registration::Registration(
 
 // BR-03: Cancellation deadline
 void Registration::cancel(
-    std::chrono::sys_seconds now,
-    std::chrono::sys_seconds eventStart
+    std::chrono::system_clock::time_point now,
+    std::chrono::system_clock::time_point eventStart
 )
 {
     if (status_ != RegistrationStatus::Registered) {

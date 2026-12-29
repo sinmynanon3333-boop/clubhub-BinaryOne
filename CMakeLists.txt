@@ -82,6 +82,7 @@ gtest_discover_tests(csv_smoke_test WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR
 # ==============================================================================
 add_executable(cancellation_rule_test 
     tests/cancellation_rule_test.cpp
+    tests/registration_rules_test.cpp
 )
 target_include_directories(cancellation_rule_test PRIVATE include)
 target_link_libraries(cancellation_rule_test PRIVATE GTest::gtest_main)
