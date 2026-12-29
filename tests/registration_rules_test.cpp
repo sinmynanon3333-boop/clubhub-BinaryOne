@@ -67,3 +67,18 @@ TEST(RegistrationRules, CancelGuardEnforces24HourCutoff) {
     EXPECT_NO_THROW(onTimeReg.cancel(exactly24h, eventStart));
     EXPECT_EQ(onTimeReg.status(), RegistrationStatus::Cancelled);
 }
+
+TEST(RegistrationRules, WaitlistedRegistrationCanBeCancelled) {
+    const auto registeredAt = makeTime(0);
+    const auto eventStart = makeTime(48);
+    Registration waitlistedReg{
+        3,
+        "E001",
+        "e20230003",
+        registeredAt,
+        RegistrationStatus::Waitlisted
+    };
+
+    EXPECT_NO_THROW(waitlistedReg.cancel(eventStart - 24h, eventStart));
+    EXPECT_EQ(waitlistedReg.status(), RegistrationStatus::Cancelled);
+}

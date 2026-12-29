@@ -45,9 +45,10 @@ void Registration::cancel(
     std::chrono::system_clock::time_point eventStart
 )
 {
-    if (status_ != RegistrationStatus::Registered) {
+    if (status_ != RegistrationStatus::Registered &&
+        status_ != RegistrationStatus::Waitlisted) {
         throw RegistrationError(
-            "Only registered students can cancel"
+            "Only registered or waitlisted students can cancel"
         );
     }
 
