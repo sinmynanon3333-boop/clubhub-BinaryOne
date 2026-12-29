@@ -16,6 +16,7 @@ add_library(clubhub_core
     src/ConsoleOutput.cpp           # Lab-03
     src/club.cpp
     src/registration.cpp
+    src/registration_rules.cpp
     src/registration_service.cpp
 )
 
@@ -85,5 +86,5 @@ add_executable(cancellation_rule_test
     tests/registration_rules_test.cpp
 )
 target_include_directories(cancellation_rule_test PRIVATE include)
-target_link_libraries(cancellation_rule_test PRIVATE GTest::gtest_main)
+target_link_libraries(cancellation_rule_test PRIVATE clubhub_core GTest::gtest_main)
 gtest_discover_tests(cancellation_rule_test)
